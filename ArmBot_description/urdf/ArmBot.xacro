@@ -1,0 +1,140 @@
+<?xml version="1.0" ?>
+<robot name="ArmBot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find ArmBot_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find ArmBot_description)/urdf/ArmBot.trans" />
+<xacro:include filename="$(find ArmBot_description)/urdf/ArmBot.gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="-1.1580046200244058e-17 5.790023100122029e-18 0.024999999999999994" rpy="0 0 0"/>
+    <mass value="0.46652650905808424"/>
+    <inertia ixx="0.000389" iyy="0.000389" izz="0.000583" ixy="-0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ArmBot_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ArmBot_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="limb1_1">
+  <inertial>
+    <origin xyz="1.1184147905233377e-17 -0.022836536711912547 0.042254276225913934" rpy="0 0 0"/>
+    <mass value="0.9660813813099272"/>
+    <inertia ixx="0.001546" iyy="0.001211" izz="0.001543" ixy="0.0" iyz="0.000234" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.0 -0.0 -0.05" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ArmBot_description/meshes/limb1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.0 -0.0 -0.05" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ArmBot_description/meshes/limb1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="limb2_1">
+  <inertial>
+    <origin xyz="-3.9874411804784e-17 -0.05806374014553124 0.046369984137834636" rpy="0 0 0"/>
+    <mass value="1.6258241666299986"/>
+    <inertia ixx="0.00498" iyy="0.004582" izz="0.00243" ixy="-0.0" iyz="0.000932" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.0 0.075 -0.1" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ArmBot_description/meshes/limb2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.0 0.075 -0.1" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ArmBot_description/meshes/limb2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="limb3_1">
+  <inertial>
+    <origin xyz="0.0 0.02899490782788429 0.062094001430189866" rpy="0 0 0"/>
+    <mass value="1.3791430956061779"/>
+    <inertia ixx="0.00336" iyy="0.002411" izz="0.002673" ixy="0.0" iyz="-0.000856" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.0 0.145 -0.23" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ArmBot_description/meshes/limb3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.0 0.145 -0.23" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ArmBot_description/meshes/limb3_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="limb4_1">
+  <inertial>
+    <origin xyz="-1.8017835298032053e-17 0.052050776449004424 0.02461875944044578" rpy="0 0 0"/>
+    <mass value="1.1993446358389692"/>
+    <inertia ixx="0.002389" iyy="0.002151" izz="0.001737" ixy="-0.0" iyz="-0.000446" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.0 0.05 -0.315" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ArmBot_description/meshes/limb4_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.0 0.05 -0.315" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://ArmBot_description/meshes/limb4_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="base_link_to_limb1" type="continuous">
+  <origin xyz="0.0 0.0 0.05" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="limb1_1"/>
+  <axis xyz="0.0 0.0 1.0"/>
+</joint>
+
+<joint name="limb1_to_limb2" type="continuous">
+  <origin xyz="-0.0 -0.075 0.05" rpy="0 0 0"/>
+  <parent link="limb1_1"/>
+  <child link="limb2_1"/>
+  <axis xyz="0.0 -1.0 0.0"/>
+</joint>
+
+<joint name="limb2_to_limb3" type="continuous">
+  <origin xyz="0.0 -0.07 0.13" rpy="0 0 0"/>
+  <parent link="limb2_1"/>
+  <child link="limb3_1"/>
+  <axis xyz="0.0 0.0 1.0"/>
+</joint>
+
+<joint name="limb3_to_limb4" type="continuous">
+  <origin xyz="0.0 0.095 0.085" rpy="0 0 0"/>
+  <parent link="limb3_1"/>
+  <child link="limb4_1"/>
+  <axis xyz="0.0 1.0 0.0"/>
+</joint>
+
+</robot>

@@ -1,0 +1,23 @@
+ArmBot_controller:
+  # Publish all joint states -----------------------------------
+  joint_state_controller:
+    type: joint_state_controller/JointStateController
+    publish_rate: 50
+
+  # Position Controllers --------------------------------------
+  base_link_to_limb1_position_controller:
+    type: effort_controllers/JointPositionController
+    joint: base_link_to_limb1
+    pid: {p: 100.0, i: 0.01, d: 10.0}
+  limb1_to_limb2_position_controller:
+    type: effort_controllers/JointPositionController
+    joint: limb1_to_limb2
+    pid: {p: 100.0, i: 0.01, d: 10.0}
+  limb2_to_limb3_position_controller:
+    type: effort_controllers/JointPositionController
+    joint: limb2_to_limb3
+    pid: {p: 100.0, i: 0.01, d: 10.0}
+  limb3_to_limb4_position_controller:
+    type: effort_controllers/JointPositionController
+    joint: limb3_to_limb4
+    pid: {p: 100.0, i: 0.01, d: 10.0}

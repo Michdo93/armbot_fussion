@@ -1,0 +1,7 @@
+# Default initial positions for ArmBot's ros2_control fake system
+
+initial_positions:
+  base_link_to_limb1: 0
+  limb1_to_limb2: 0
+  limb2_to_limb3: 0
+  limb3_to_limb4: 0

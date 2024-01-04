@@ -1,0 +1,9 @@
+<launch>
+
+<rosparam file="$(find ArmBot_description)/launch/controller.yaml" command="load"/>
+<node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false" output="screen" ns="ArmBot" args="base_link_to_limb1_position_controller limb1_to_limb2_position_controller limb2_to_limb3_position_controller limb3_to_limb4_position_controller joint_state_controller "/>
+<node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" respawn="false" output="screen">
+  <remap from="/joint_states" to="/ArmBot/joint_states"/>
+</node>
+
+</launch>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+
+    <arg name="robot_name" default="armbot_1"/>
+    <arg name="robot_file" default="$(find-pkg-share armbot_description)/robot/ArmBot.xacro"/>
+
+    <include file="$(find-pkg-share armbot_gazebo)/launch/robot_state_publisher.launch.py">
+        <arg name="robot_name" value="$(var robot_name)"/>
+        <arg name="robot_file" value="$(var robot_file)"/>
+    </include>
+
+</launch>
